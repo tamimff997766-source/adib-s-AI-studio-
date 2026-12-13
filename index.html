@@ -1,0 +1,1312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADIB's AI studio.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --purple:#a78bfa;
+ --blue:#67c9ff;
+ --pink:#ffafd8;
+}
+
+body{
+ margin:0;
+ color:white;
+ font-family:Poppins,sans-serif;
+ background:
+ radial-gradient(at 10% 10%,#49306d,transparent 38%),
+ radial-gradient(at 90% 80%,#17485b,transparent 40%),
+ #090b19;
+ min-height:100vh;
+}
+
+.glass{
+ background:#ffffff0d;
+ border:1px solid #ffffff25;
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+ box-shadow:0 12px 35px #0004,inset 0 1px 1px #ffffff1c;
+}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#090b19ed;
+ border-bottom:1px solid #ffffff1c;
+}
+
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#c4a5ff}
+.online{font-size:10px;color:#9af4c9}
+
+.hero{text-align:center;padding:38px 15px 28px}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:0}
+.hero h1 span{
+ background:linear-gradient(90deg,#c5a5ff,#8de8ff,#ffb9df);
+ background-clip:text;
+ color:transparent;
+}
+.hero p{font-size:12px;color:#b5b0ca}
+
+main{max-width:1450px;margin:auto;padding:0 4% 40px}
+
+.layout{
+ display:grid;
+ grid-template-columns:350px 1fr;
+ gap:20px;
+ align-items:start;
+}
+
+.panel,.workspace{
+ padding:21px;
+ border-radius:24px;
+ min-width:0;
+}
+
+h3{font-size:16px;margin:0 0 17px}
+
+.group{margin-bottom:15px}
+
+label{
+ display:block;
+ color:#c8c1dc;
+ font-size:11px;
+ margin-bottom:7px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border-radius:11px;
+ background:#0b1024;
+ border:1px solid #ffffff26;
+ color:white;
+ font:12px Poppins;
+ outline:none;
+}
+
+select option{background:#17172a}
+textarea{resize:vertical;min-height:75px}
+
+input:focus,select:focus,textarea:focus{
+ border-color:#c5a5ff;
+}
+
+button{
+ font:600 11px Poppins;
+ cursor:pointer;
+ color:white;
+}
+
+.btn{
+ padding:12px;
+ border-radius:12px;
+ background:#ffffff12;
+ border:1px solid #ffffff30;
+ transition:background .2s;
+}
+
+.btn:hover{background:#ffffff26}
+.primary{
+ background:linear-gradient(110deg,#986dff,#659dff);
+ border:0;
+}
+
+.row{display:flex;gap:9px}
+.row>*{flex:1}
+
+.upload{
+ border:1px dashed #c3a5ff88;
+ border-radius:13px;
+ padding:14px;
+ text-align:center;
+}
+
+.upload input{display:none}
+
+.upload label{
+ display:inline-block;
+ padding:10px 16px;
+ border-radius:10px;
+ background:#b69aff20;
+ border:1px solid #b69aff66;
+ cursor:pointer;
+}
+
+#photoPreview{
+ width:100px;
+ height:100px;
+ object-fit:cover;
+ border-radius:50%;
+ display:none;
+ margin:12px auto;
+}
+
+.ai{
+ padding:17px;
+ border-radius:18px;
+ border:1px solid #ad8aff65;
+ background:linear-gradient(135deg,#8d69ff20,#46cfff0b);
+ margin:18px 0;
+}
+
+.ai-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+
+.ai-title strong{font-size:14px}
+.ai-title span{font-size:9px;color:#bda5ff}
+
+.chat{
+ margin:13px 0;
+ padding:12px;
+ border-radius:13px;
+ background:#ffffff10;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.choices{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin:10px 0 14px;
+}
+
+.choice{
+ padding:8px 10px;
+ border-radius:30px;
+ background:#ffffff0d;
+ border:1px solid #ffffff2b;
+ font-size:10px;
+ cursor:pointer;
+}
+
+.choice.selected{
+ background:#a17cff45;
+ border-color:#c4a5ff;
+}
+
+.ai-result{
+ margin-top:13px;
+ display:grid;
+ gap:10px;
+}
+
+.result{
+ padding:13px;
+ border-radius:14px;
+ border:1px solid #ffffff22;
+ background:#ffffff0b;
+ font-size:11px;
+ line-height:1.9;
+}
+
+.result p{
+ color:#ddd6ed;
+ white-space:pre-wrap;
+}
+
+.result-title{
+ font-weight:700;
+ color:#e4d5ff;
+ font-size:12px;
+}
+
+.result-actions{
+ display:flex;
+ gap:7px;
+}
+
+.result-actions button{flex:1}
+
+.workspace-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+ gap:8px;
+}
+
+.tag{
+ font-size:9px;
+ padding:6px 10px;
+ border-radius:30px;
+ border:1px solid #c4a5ff77;
+ color:#cbb8ff;
+}
+
+.preview{
+ min-height:650px;
+ border-radius:20px;
+ background:radial-gradient(circle at center,#33254e,#11182b);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ overflow:hidden;
+ position:relative;
+}
+
+.card{
+ width:min(100%,450px);
+ min-height:570px;
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ border:1px solid #ffffff65;
+ border-radius:30px;
+ padding:42px 27px;
+ text-align:center;
+ background:linear-gradient(145deg,#f4a6d7,#8260c9 55%,#293b71);
+ box-shadow:0 25px 65px #0008,inset 0 1px 2px #ffffffaa;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:
+ radial-gradient(at 10% 5%,#ffffff90,transparent 35%),
+ radial-gradient(at 90% 90%,#b1c9ff55,transparent 40%);
+}
+
+.card:after{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:1px solid #ffffff65;
+ border-radius:23px;
+ pointer-events:none;
+}
+
+.card-content{position:relative;z-index:3}
+
+.card h2{
+ font:700 42px 'Playfair Display',serif;
+ margin:12px 0;
+ text-shadow:0 4px 20px #0003;
+ overflow-wrap:anywhere;
+}
+
+.card h3{
+ font-size:14px;
+ font-weight:400;
+ margin:10px 0;
+ color:white;
+}
+
+.card p{
+ font-size:12px;
+ line-height:2;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.card-photo{
+ width:125px;
+ height:125px;
+ object-fit:cover;
+ border-radius:50%;
+ border:4px solid #ffffffb0;
+ box-shadow:0 10px 30px #0005;
+ display:none;
+ margin:20px auto 8px;
+}
+
+.card-emoji{
+ font-size:58px;
+ display:block;
+ animation:bounce 4s ease-in-out infinite;
+}
+
+.sticker{
+ position:absolute;
+ z-index:2;
+ font-size:35px;
+ filter:drop-shadow(0 5px 10px #0003);
+ pointer-events:none;
+ animation:float 5s ease-in-out infinite;
+}
+
+.s1{top:25px;left:20px}
+.s2{top:45px;right:18px;animation-delay:1s}
+.s3{bottom:65px;left:22px;animation-delay:2s}
+.s4{bottom:45px;right:20px;animation-delay:.5s}
+
+.from{margin-top:25px;font-size:13px}
+
+.reveal-line{
+ display:block;
+ opacity:0;
+ transform:translateY(13px);
+ animation:lineReveal .8s ease forwards;
+}
+
+.card-photo.reveal-photo{
+ animation:photoReveal 1.3s ease both;
+}
+
+.card.replay .card-emoji{
+ animation:bounce 4s ease-in-out infinite;
+}
+
+.card.replay .card-content > *{
+ animation:lineReveal .8s ease both;
+}
+
+.card.replay .card-content > *:nth-child(1){animation-delay:.2s}
+.card.replay .card-content > *:nth-child(2){animation-delay:.8s}
+.card.replay .card-content > *:nth-child(3){animation-delay:1.3s}
+.card.replay .card-content > *:nth-child(4){animation-delay:1.8s}
+.card.replay .card-content > *:nth-child(5){animation-delay:2.3s}
+.card.replay .card-content > *:nth-child(6){animation-delay:2.8s}
+.card.replay .card-content > *:nth-child(7){animation-delay:3.3s}
+
+@keyframes lineReveal{
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes photoReveal{
+ 0%{opacity:0;transform:scale(.75) rotate(-5deg);filter:blur(8px)}
+ 100%{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px) rotate(9deg)}
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-9px)}
+}
+
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:16px;
+}
+
+.actions button:last-child{grid-column:span 2}
+
+.footer{
+ text-align:center;
+ color:#888;
+ padding:28px;
+ font-size:10px;
+}
+
+#toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translate(-50%,100px);
+ padding:12px 20px;
+ background:#29213f;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ font-size:11px;
+ z-index:99;
+ transition:.3s;
+}
+
+#toast.show{transform:translate(-50%,0)}
+
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+}
+
+@media(max-width:450px){
+ main{padding:0 11px 30px}
+ .panel,.workspace{padding:15px}
+ .preview{padding:9px;min-height:570px}
+ .card{padding:40px 18px;min-height:520px}
+ .card h2{font-size:34px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ADIB's <span>AI studio.</span></div>
+ <div class="online">● CREATIVE STUDIO</div>
+</header>
+
+<div class="hero">
+ <h1>Your Feelings, <span>Beautifully Designed.</span></h1>
+ <p>Create aesthetic greeting cards with emotion-aware wish suggestions.</p>
+</div>
+
+<main>
+<div class="layout">
+
+<aside class="panel glass">
+
+<h3>✦ Design Your Card</h3>
+
+<div class="group">
+<label>OCCASION</label>
+<select id="occasion">
+<option>Birthday</option>
+<option>Anniversary</option>
+<option>Love</option>
+<option>Friendship</option>
+<option>Eid Mubarak</option>
+<option>Congratulations</option>
+<option>Good Luck</option>
+</select>
+</div>
+
+<div class="group">
+<label>RECIPIENT NAME</label>
+<input id="name" placeholder="Enter their name" value="Someone Special">
+</div>
+
+<div class="group">
+<label>CARD TITLE</label>
+<input id="title" value="Happy Birthday!">
+</div>
+
+<div class="group">
+<label>YOUR WISH</label>
+<textarea id="message">May your life be filled with beautiful moments, endless happiness and unforgettable memories.</textarea>
+</div>
+
+<div class="group">
+<label>FROM</label>
+<input id="sender" value="With Love">
+</div>
+
+<div class="group upload">
+<div style="font-size:27px">📸</div>
+<p style="font-size:11px;color:#bbb">Upload your favorite photo</p>
+<label for="photoInput">＋ Choose Photo</label>
+<input id="photoInput" type="file" accept="image/*">
+<img id="photoPreview" alt="Selected photo">
+<button class="btn" id="removePhoto" type="button">Remove Photo</button>
+</div>
+
+<div class="group">
+<label>DESIGN STYLE</label>
+<select id="style">
+<option value="dreamy">Dreamy Pastel</option>
+<option value="romantic">Romantic Love</option>
+<option value="cartoon">Cute Cartoon</option>
+<option value="luxury">Luxury Glass</option>
+<option value="floral">Floral Garden</option>
+<option value="ocean">Ocean Dream</option>
+</select>
+</div>
+
+<div class="group">
+<label>STICKER COLLECTION</label>
+<select id="sticker">
+<option value="auto">AI Emotion Based</option>
+<option value="cute">Cute Cartoon</option>
+<option value="love">Love & Hearts</option>
+<option value="nature">Flowers & Nature</option>
+<option value="magic">Magic & Stars</option>
+</select>
+</div>
+
+<div class="ai">
+
+<div class="ai-title">
+<strong>✧ ADIB's AI Assistant</strong>
+<span>SMART WISH DESIGNER</span>
+</div>
+
+<div class="chat" id="question">
+Hello! প্রথমে বলো, যার জন্য কার্ড তৈরি করছ তার সঙ্গে তোমার সম্পর্ক কী?
+</div>
+
+<label>১. তোমার সম্পর্ক কী?</label>
+
+<div class="choices" id="relations">
+<button class="choice selected" data-value="Best Friend">Best Friend</button>
+<button class="choice" data-value="Friend">Friend</button>
+<button class="choice" data-value="Mother">Mother</button>
+<button class="choice" data-value="Father">Father</button>
+<button class="choice" data-value="Brother">Brother</button>
+<button class="choice" data-value="Sister">Sister</button>
+<button class="choice" data-value="Partner">Partner</button>
+<button class="choice" data-value="Special Person">Special Person</button>
+</div>
+
+<label>২. তোমার অনুভূতি কী?</label>
+
+<div class="choices" id="feelings">
+<button class="choice selected" data-value="Love">Love</button>
+<button class="choice" data-value="Emotional">Emotional</button>
+<button class="choice" data-value="Missing">Missing</button>
+<button class="choice" data-value="Happy">Happy</button>
+<button class="choice" data-value="Funny">Funny</button>
+<button class="choice" data-value="Respect">Respect</button>
+</div>
+
+<label>৩. উইশটি কেমন হবে?</label>
+
+<select id="language">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+</select>
+
+<div class="group" style="margin-top:12px">
+<label>আর কিছু বলতে চাও? (Optional)</label>
+<textarea id="extra" placeholder="যেমন: তার সঙ্গে আমার অনেক সুন্দর স্মৃতি আছে..."></textarea>
+</div>
+
+<button class="btn primary" style="width:100%" id="generate">
+✦ Understand My Feelings & Create 4 Wishes
+</button>
+
+<div class="ai-result" id="results"></div>
+
+</div>
+
+<div class="actions">
+<button class="btn primary" id="apply">Update Design</button>
+<button class="btn" id="download">↓ Download PNG</button>
+<button class="btn" id="replay">↻ Replay Animation</button>
+<button class="btn" id="video">▶ Create Animated Video</button>
+</div>
+
+</aside>
+
+<section class="workspace glass">
+
+<div class="workspace-top">
+<h3>Live Design Preview</h3>
+<span class="tag">✧ AESTHETIC GLASS</span>
+</div>
+
+<div class="preview" id="preview">
+
+<div class="card" id="card">
+
+<div class="card-content">
+
+<span class="card-emoji" id="emoji">🎂</span>
+
+<h3 id="occasionText">A SPECIAL DAY</h3>
+
+<h2 id="titleText">Happy Birthday!</h2>
+
+<h3 id="nameText">Someone Special</h3>
+
+<p id="messageText">May your life be filled with beautiful moments, endless happiness and unforgettable memories.</p>
+
+<img class="card-photo" id="cardPhoto" alt="Recipient">
+
+<div class="from">
+WITH LOVE
+<div id="senderText" style="font-size:16px;margin-top:8px">With Love</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<p style="font-size:10px;color:#999;text-align:center;margin-top:15px">
+✧ Text appears step by step, followed by your photo.
+</p>
+
+</section>
+</div>
+</main>
+
+<div class="footer">ADIB's AI studio. · CREATE WITH FEELING · DESIGNED WITH LOVE</div>
+<div id="toast">Done!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const palettes={
+ dreamy:["#f1a9dc","#8063c9","#263c76"],
+ romantic:["#ed7cae","#a33f87","#46245f"],
+ cartoon:["#9bdbff","#ab8af5","#ff9bc9"],
+ luxury:["#c49a54","#725032","#28243c"],
+ floral:["#f0a7c4","#7772c9","#315c5c"],
+ ocean:["#6dd6ed","#326fa5","#202d68"]
+};
+
+const stickerSets={
+ cute:["🧸","🎀","🐰","🍭"],
+ love:["💗","💝","💕","❤️"],
+ nature:["🌸","🌷","🌼","🦋"],
+ magic:["✨","⭐","🌙","💫"]
+};
+
+let selectedRelation="Best Friend";
+let selectedFeeling="Love";
+let photoData=null;
+let photoObject=null;
+
+function toast(t){
+ $("toast").textContent=t;
+ $("toast").classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2300);
+}
+
+// Only rebuild decorative stickers when the sticker choice changes.
+function renderStickers(){
+ document.querySelectorAll(".sticker").forEach(x=>x.remove());
+
+ let type=$("sticker").value;
+
+ if(type==="auto"){
+  type=selectedFeeling==="Love"||selectedFeeling==="Missing"?"love":
+  selectedFeeling==="Emotional"||selectedFeeling==="Respect"?"nature":
+  selectedFeeling==="Happy"?"cute":"magic";
+ }
+
+ const icons=stickerSets[type]||stickerSets.cute;
+
+ icons.forEach((v,i)=>{
+  const s=document.createElement("span");
+  s.className="sticker s"+(i+1);
+  s.textContent=v;
+  $("card").appendChild(s);
+ });
+}
+
+function replayAnimation(){
+ const card=$("card");
+ card.classList.remove("replay");
+ void card.offsetWidth;
+ card.classList.add("replay");
+
+ // Re-run message reveal animation.
+ const message=$("messageText");
+ message.style.animation="none";
+ void message.offsetWidth;
+ message.style.animation="lineReveal .9s ease 2.3s both";
+
+ const photo=$("cardPhoto");
+ if(photoData){
+  photo.classList.remove("reveal-photo");
+  void photo.offsetWidth;
+  photo.classList.add("reveal-photo");
+ }
+}
+
+function update(){
+ $("occasionText").textContent=$("occasion").value.toUpperCase();
+ $("titleText").textContent=$("title").value;
+ $("nameText").textContent=$("name").value;
+ $("messageText").textContent=$("message").value;
+ $("senderText").textContent=$("sender").value;
+
+ const p=palettes[$("style").value];
+
+ $("card").style.background=
+ `linear-gradient(145deg,#ffffff35,#ffffff08),linear-gradient(135deg,${p[0]},${p[1]},${p[2]})`;
+
+ const emojis={
+ Birthday:"🎂",
+ Anniversary:"💍",
+ Love:"❤️",
+ Friendship:"🧸",
+ "Eid Mubarak":"🌙",
+ Congratulations:"🎉",
+ "Good Luck":"🍀"
+ };
+
+ $("emoji").textContent=emojis[$("occasion").value]||"✨";
+
+ renderStickers();
+}
+
+function chooseGroup(id,callback){
+ document.querySelectorAll("#"+id+" .choice").forEach(b=>{
+  b.onclick=()=>{
+   document.querySelectorAll("#"+id+" .choice").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");
+   callback(b.dataset.value);
+  };
+ });
+}
+
+chooseGroup("relations",v=>{
+ selectedRelation=v;
+ $("question").textContent=
+ "বুঝেছি! "+v+"-এর জন্য সুন্দর কিছু তৈরি করব। এবার তোমার অনুভূতিটা বলো।";
+});
+
+chooseGroup("feelings",v=>{
+ selectedFeeling=v;
+ $("question").textContent=
+ "তোমার অনুভূতি: "+v+". এবার সেটাকে সুন্দর একটি Wish-এ প্রকাশ করি!";
+});
+
+// Wish library: this is a local suggestion engine, not a live generative AI API.
+const library={
+ bn:{
+  Love:[
+   ["তোমার জন্য ভালোবাসা","তুমি আমার জীবনের এমন একটি অনুভূতি, যা কোনো শব্দে পুরোপুরি প্রকাশ করা সম্ভব নয়। তোমার হাসি সবসময় এমন সুন্দর থাকুক। অনেক ভালোবাসা রইল।"],
+   ["একটু বেশি ভালোবাসা","জীবনের ব্যস্ততার মাঝেও কিছু মানুষ সবসময় মনে বিশেষ জায়গা করে থাকে। তুমি আমার কাছে ঠিক তেমনই একজন। তোমার প্রতিটি দিন ভালো কাটুক।"],
+   ["তুমি আমার বিশেষ","তোমার সঙ্গে কাটানো ছোট ছোট মুহূর্তগুলোও আমার কাছে অনেক মূল্যবান। তোমার জীবনে আনন্দ, শান্তি আর ভালোবাসা কখনো কমে না যাক।"],
+   ["হৃদয়ের কাছের মানুষ","সব অনুভূতি মুখে বলা যায় না। কিছু অনুভূতি শুধু হৃদয়ে থেকে যায়। তুমি আমার কাছে তেমনই এক সুন্দর অনুভূতি।"]
+  ],
+  Emotional:[
+   ["এক টুকরো আবেগ","কিছু মানুষ জীবনে আসে বলেই পৃথিবীটা একটু বেশি সুন্দর মনে হয়। তুমি আমার কাছে তেমনই একজন। তোমার জীবনে সবসময় সুখ আর শান্তি থাকুক।"],
+   ["কিছু কথা হৃদয়ের","সময় বদলায়, দিন বদলায়, কিন্তু কিছু মানুষের প্রতি অনুভূতি বদলায় না। তোমার জন্য আমার শুভকামনা সবসময় থাকবে।"],
+   ["তুমি অনেক মূল্যবান","হয়তো সবসময় বলা হয় না, কিন্তু তোমার উপস্থিতি অনেক কিছু সুন্দর করে তোলে। তোমার প্রতিটি স্বপ্ন পূরণ হোক।"],
+   ["স্মৃতির পাতায়","জীবনের কিছু মুহূর্ত কখনো ভুলে যাওয়া যায় না। তোমার সঙ্গে কাটানো সুন্দর সময়গুলোও আমার কাছে তেমনই। ভালো থেকো সবসময়।"]
+  ],
+  Missing:[
+   ["তোমাকে খুব মনে পড়ে","দূরত্ব হয়তো আমাদের আলাদা রেখেছে, কিন্তু সুন্দর স্মৃতিগুলো সবসময় তোমার কথা মনে করিয়ে দেয়। আশা করি খুব তাড়াতাড়ি আবার সুন্দর সময় কাটাতে পারব।"],
+   ["দূরে থেকেও কাছে","প্রতিদিন দেখা না হলেও কিছু মানুষ মনের খুব কাছে থাকে। তোমার কথা মনে পড়লে পুরোনো সুন্দর মুহূর্তগুলো চোখের সামনে ভেসে ওঠে।"],
+   ["আবার দেখা হবে","অনেক কথা জমে আছে, অনেক গল্প বাকি। আশা করি খুব শিগগিরই আবার দেখা হবে এবং নতুন স্মৃতি তৈরি হবে।"],
+   ["স্মৃতিরা পাশে থাকে","দূরত্ব শুধু জায়গার, অনুভূতির নয়। তোমার সঙ্গে কাটানো সময়গুলো আজও আমার মনে হাসি এনে দেয়।"]
+  ],
+  Happy:[
+   ["হাসিখুশি থেকো","তোমার প্রতিটি দিন আনন্দ, হাসি আর সুন্দর মুহূর্তে ভরে উঠুক। এভাবেই হাসতে থেকো, কারণ তোমার হাসিটা সত্যিই অনেক সুন্দর।"],
+   ["আনন্দে ভরে উঠুক","জীবনের প্রতিটি সকাল নিয়ে আসুক নতুন আশা, প্রতিটি দিন নিয়ে আসুক নতুন আনন্দ। তোমার জন্য রইল অনেক শুভকামনা।"],
+   ["Keep Smiling","তোমার হাসি যেন কখনো হারিয়ে না যায়। ছোট ছোট আনন্দে জীবন ভরে উঠুক, আর প্রতিটি মুহূর্ত হয়ে উঠুক স্মরণীয়।"],
+   ["আজ শুধু আনন্দ","আজকের দিনটা হোক তোমার মতোই সুন্দর। হাসি, আনন্দ আর ভালোবাসায় ভরে উঠুক তোমার চারপাশ।"]
+  ],
+  Funny:[
+   ["তুমি একটা পাগল","তোমার মতো পাগল মানুষ জীবনে পাওয়া সত্যিই ভাগ্যের ব্যাপার! এভাবেই হাসতে থাকো আর সবাইকে হাসাতে থাকো।"],
+   ["পাগলামি চলুক","তোমার পাগলামি আর মজার কথাগুলো ছাড়া জীবনটা একদম boring! কখনো বদলাবে না, এমনই থেকো।"],
+   ["হাসির মানুষ","তুমি যেখানে থাকো, সেখানে হাসির অভাব হয় না। তোমার জীবনে মজার মুহূর্ত আর আনন্দ সবসময় থাকুক।"],
+   ["এক নম্বর দুষ্টু","তোমার মতো দুষ্টু মানুষকে সামলানো কঠিন, কিন্তু তোমাকে ছাড়া মজাও অসম্পূর্ণ! অনেক ভালো থেকো।"]
+  ],
+  Respect:[
+   ["শ্রদ্ধা ও ভালোবাসা","তোমার ভালোবাসা, আন্তরিকতা ও সুন্দর ব্যবহার সবসময় আমার কাছে বিশেষ। তোমার প্রতি রইল গভীর শ্রদ্ধা ও আন্তরিক শুভকামনা।"],
+   ["তোমার প্রতি শ্রদ্ধা","তোমার ধৈর্য, ভালো মন আর সুন্দর ব্যবহার সত্যিই প্রশংসার যোগ্য। তোমার প্রতিটি কাজে সফলতা আসুক।"],
+   ["অনেক সম্মান","তোমার মতো একজন মানুষকে জীবনে পাওয়া সত্যিই সৌভাগ্যের। তোমার জন্য রইল আন্তরিক শ্রদ্ধা ও শুভকামনা।"],
+   ["ভালো থাকো সবসময়","তোমার জীবন শান্তি, সম্মান আর সাফল্যে ভরে উঠুক। তোমার সুন্দর মনটা সবসময় এমনই থাকুক।"]
+  ]
+ },
+ en:{
+  Love:[
+   ["Made With Love","You are one of the most beautiful feelings in my life. Every moment becomes special when you are around. Sending you endless love and happiness."],
+   ["A Special Place","Some people make ordinary moments feel extraordinary. You are one of those people. May your days always be filled with love and warmth."],
+   ["You Mean So Much","Words can never fully explain how special you are. I hope life gives you every beautiful thing your heart wishes for."],
+   ["From My Heart","Every little moment with you becomes a memory worth keeping. Wishing you endless smiles, peaceful days and beautiful surprises."]
+  ],
+  Emotional:[
+   ["A Beautiful Feeling","Some people make life more meaningful just by being there. You are one of those special people. May happiness always find its way to you."],
+   ["Words From The Heart","Time changes many things, but some memories stay forever. I will always be grateful for the beautiful moments we share."],
+   ["You Are Precious","I may not say it every day, but your presence makes a difference. I hope life brings you all the happiness you deserve."],
+   ["A Little Reminder","You matter more than you know. May your heart always find peace, your dreams find their way and your smile never fade."]
+  ],
+  Missing:[
+   ["Missing You","Distance may keep us apart, but beautiful memories keep us close. I hope we get to make many more wonderful memories together."],
+   ["Still Close","Even when we are far apart, some people remain close to the heart. Thinking of you and sending warm wishes your way."],
+   ["Until We Meet Again","There are so many stories left to share and moments left to create. Hope we meet again very soon."],
+   ["Memories Stay","Distance changes where we are, not what we mean to each other. I still smile whenever I remember our moments."]
+  ],
+  Happy:[
+   ["Keep Smiling","May your days be full of laughter, sunshine and unforgettable moments. Keep smiling and spreading happiness wherever you go."],
+   ["A Day Full Of Joy","May every morning bring fresh hope and every day bring a reason to smile. Wishing you endless happiness."],
+   ["Stay Wonderful","Never stop finding joy in little things. May your life be filled with beautiful surprises and unforgettable adventures."],
+   ["Happiness Always","May laughter surround you, love find you and every little moment become a beautiful memory."]
+  ],
+  Funny:[
+   ["You're One Of A Kind","Life would be boring without your crazy ideas and hilarious moments. Never change, you wonderful troublemaker!"],
+   ["Certified Trouble","Your talent for turning normal days into funny memories is unmatched. Keep being your wonderfully chaotic self!"],
+   ["Too Much Fun","Some people bring peace. You bring laughter, chaos and unforgettable stories. And honestly, we love that!"],
+   ["Stay Crazy","Never lose your sense of humor. The world needs more people who can make everyone laugh like you do."]
+  ],
+  Respect:[
+   ["With Respect & Love","Your kindness, strength and beautiful heart deserve endless appreciation. Wishing you peace, success and happiness always."],
+   ["A Person To Admire","Your sincerity and strength inspire the people around you. May every effort bring you closer to your dreams."],
+   ["Deep Appreciation","Some people earn respect through their actions. You are one of them. Wishing you a future full of success."],
+   ["Best Wishes Always","May your journey be filled with dignity, peace and meaningful achievements. You deserve every good thing coming your way."]
+  ]
+ }
+};
+
+const occasionTitles={
+ bn:{
+  Birthday:"শুভ জন্মদিন! 🎂",
+  Anniversary:"শুভ বিবাহবার্ষিকী! 💍",
+  Love:"ভালোবাসা রইল! ❤️",
+  Friendship:"বন্ধুত্ব চিরকাল! 🧸",
+  "Eid Mubarak":"ঈদ মোবারক! 🌙",
+  Congratulations:"অভিনন্দন! 🎉",
+  "Good Luck":"শুভকামনা! 🍀"
+ },
+ en:{
+  Birthday:"Happy Birthday! 🎂",
+  Anniversary:"Happy Anniversary! 💍",
+  Love:"With Love ❤️",
+  Friendship:"Forever Friends! 🧸",
+  "Eid Mubarak":"Eid Mubarak! 🌙",
+  Congratulations:"Congratulations! 🎉",
+  "Good Luck":"Good Luck! 🍀"
+ }
+};
+
+function generate(){
+ const lang=$("language").value;
+ const feeling=selectedFeeling;
+ const relation=selectedRelation;
+ const occasion=$("occasion").value;
+ const name=$("name").value.trim();
+ const extra=$("extra").value.trim();
+
+ const relationBN={
+  "Best Friend":"প্রিয় বন্ধু",
+  "Friend":"বন্ধু",
+  "Mother":"মা",
+  "Father":"বাবা",
+  "Brother":"ভাই",
+  "Sister":"বোন",
+  "Partner":"প্রিয় মানুষ",
+  "Special Person":"বিশেষ মানুষ"
+ };
+
+ const relationEN={
+  "Best Friend":"best friend",
+  "Friend":"friend",
+  "Mother":"mother",
+  "Father":"father",
+  "Brother":"brother",
+  "Sister":"sister",
+  "Partner":"special person",
+  "Special Person":"special person"
+ };
+
+ const variants=library[lang][feeling];
+ const finalTitle=occasionTitles[lang][occasion]||"A Special Wish";
+ const result=$("results");
+
+ result.innerHTML="";
+
+ variants.forEach((item,index)=>{
+  const box=document.createElement("div");
+  box.className="result";
+
+  const heading=document.createElement("div");
+  heading.className="result-title";
+  heading.textContent=(index+1)+". "+item[0];
+
+  let msg=item[1];
+
+  if(lang==="bn"){
+   msg=relationBN[relation]+" হিসেবে তোমার জায়গাটা আমার কাছে অনেক বিশেষ। "+msg;
+   if(name)msg=name+", "+msg;
+  }else{
+   msg="To my "+relationEN[relation]+", "+msg;
+   if(name)msg=name+", "+msg;
+  }
+
+  if(extra)msg+=" "+extra;
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=msg;
+
+  const actions=document.createElement("div");
+  actions.className="result-actions";
+
+  const use=document.createElement("button");
+  use.className="btn primary";
+  use.textContent="✓ Use This Wish";
+
+  use.onclick=()=>{
+   $("title").value=finalTitle;
+   $("message").value=msg;
+   update();
+   replayAnimation();
+   toast("Wish added to your card!");
+  };
+
+  const copy=document.createElement("button");
+  copy.className="btn";
+  copy.textContent="Copy";
+
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(msg);
+    toast("Wish copied!");
+   }catch(e){
+    toast("Copy not supported here.");
+   }
+  };
+
+  actions.append(use,copy);
+  box.append(heading,paragraph,actions);
+  result.appendChild(box);
+ });
+
+ if(feeling==="Love"||feeling==="Missing")$("sticker").value="love";
+ else if(feeling==="Emotional"||feeling==="Respect")$("sticker").value="nature";
+ else if(feeling==="Happy")$("sticker").value="cute";
+ else $("sticker").value="magic";
+
+ update();
+ toast("4 wish suggestions are ready!");
+}
+
+$("generate").onclick=generate;
+
+// Image upload: resize large images before preview to reduce memory use.
+$("photoInput").onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  toast("Choose a valid image.");
+  return;
+ }
+
+ if(file.size>15*1024*1024){
+  toast("Image must be under 15 MB.");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=ev=>{
+  const img=new Image();
+
+  img.onload=()=>{
+   const max=1400;
+   const scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement("canvas");
+
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+
+   const ctx=canvas.getContext("2d");
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+   photoData=canvas.toDataURL("image/jpeg",.88);
+
+   $("photoPreview").src=photoData;
+   $("cardPhoto").src=photoData;
+
+   $("photoPreview").style.display="block";
+   $("cardPhoto").style.display="block";
+
+   replayAnimation();
+   toast("Photo added!");
+  };
+
+  img.src=ev.target.result;
+ };
+
+ reader.readAsDataURL(file);
+};
+
+$("removePhoto").onclick=()=>{
+ photoData=null;
+ $("photoInput").value="";
+ $("photoPreview").style.display="none";
+ $("cardPhoto").style.display="none";
+ $("cardPhoto").classList.remove("reveal-photo");
+ toast("Photo removed!");
+};
+
+// Only update the preview when relevant inputs change.
+["occasion","name","title","message","sender","style"].forEach(id=>{
+ $(id).addEventListener("input",update);
+ $(id).addEventListener("change",update);
+});
+
+$("sticker").addEventListener("change",renderStickers);
+
+$("apply").onclick=()=>{
+ update();
+ replayAnimation();
+ toast("Design updated!");
+};
+
+$("replay").onclick=()=>{
+ replayAnimation();
+ toast("Animation replayed!");
+};
+
+// PNG export: lower scale helps mobile devices avoid memory overload.
+$("download").onclick=async()=>{
+ try{
+  if(!window.html2canvas)return toast("Check internet connection.");
+
+  toast("Preparing PNG...");
+
+  const canvas=await html2canvas($("card"),{
+   scale:2,
+   backgroundColor:null,
+   useCORS:true,
+   logging:false
+  });
+
+  const a=document.createElement("a");
+  a.download="ADIBs-AI-Studio-Card.png";
+  a.href=canvas.toDataURL("image/png");
+  a.click();
+
+  toast("PNG downloaded!");
+ }catch(e){
+  console.error(e);
+  toast("PNG export failed.");
+ }
+};
+
+// Create a video with staged text reveal and photo reveal.
+$("video").onclick=()=>{
+ if(!window.MediaRecorder)return toast("Video not supported in this browser.");
+
+ if(!HTMLCanvasElement.prototype.captureStream){
+  return toast("Video recording is not supported.");
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=900;
+ canvas.height=1125;
+
+ const ctx=canvas.getContext("2d");
+ const stream=canvas.captureStream(24);
+
+ const mime=[
+  "video/webm;codecs=vp9",
+  "video/webm;codecs=vp8",
+  "video/webm"
+ ].find(x=>MediaRecorder.isTypeSupported(x));
+
+ if(!mime){
+  stream.getTracks().forEach(t=>t.stop());
+  return toast("WebM unavailable in this browser.");
+ }
+
+ let recorder;
+
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+ }catch(e){
+  stream.getTracks().forEach(t=>t.stop());
+  return toast("Could not start video recording.");
+ }
+
+ const chunks=[];
+
+ recorder.ondataavailable=e=>{
+  if(e.data.size)chunks.push(e.data);
+ };
+
+ recorder.onerror=()=>{
+  stream.getTracks().forEach(t=>t.stop());
+  toast("Video recording failed.");
+ };
+
+ recorder.onstop=()=>{
+  const blob=new Blob(chunks,{type:"video/webm"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="ADIBs-AI-Studio-Wish.webm";
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  stream.getTracks().forEach(t=>t.stop());
+
+  toast("Your animated video is ready!");
+ };
+
+ const colors=palettes[$("style").value];
+ const title=$("title").value;
+ const name=$("name").value;
+ const message=$("message").value;
+ const sender=$("sender").value;
+ const emoji=$("emoji").textContent;
+ const occasion=$("occasion").value.toUpperCase();
+
+ const photo=new Image();
+ let photoReady=false;
+
+ if(photoData){
+  photo.onload=()=>photoReady=true;
+  photo.src=photoData;
+ }
+
+ const lines=message.split(/\n|(?<=[.!?।])\s+/).filter(Boolean);
+ const start=performance.now();
+ const duration=13;
+
+ function wrapText(text,maxWidth){
+  const words=text.split(/\s+/);
+  const rows=[];
+  let row="";
+
+  words.forEach(word=>{
+   const test=row?row+" "+word:word;
+
+   if(ctx.measureText(test).width>maxWidth&&row){
+    rows.push(row);
+    row=word;
+   }else{
+    row=test;
+   }
+  });
+
+  if(row)rows.push(row);
+  return rows;
+ }
+
+ function draw(now){
+  if(recorder.state!=="recording")return;
+
+  const t=(now-start)/1000;
+
+  const bg=ctx.createLinearGradient(0,0,900,1125);
+  colors.forEach((c,i)=>bg.addColorStop(i/2,c));
+
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,900,1125);
+
+  const glow=ctx.createRadialGradient(450,350,20,450,350,750);
+  glow.addColorStop(0,"#ffffff55");
+  glow.addColorStop(1,"transparent");
+
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,900,1125);
+
+  // Glass card frame
+  ctx.fillStyle="#ffffff18";
+  ctx.beginPath();
+  ctx.roundRect(35,35,830,1055,40);
+  ctx.fill();
+
+  ctx.strokeStyle="#ffffff80";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.textAlign="center";
+  ctx.fillStyle="white";
+
+  // Stage 1: emoji and occasion
+  if(t>.3){
+   ctx.font="90px Arial";
+   ctx.fillText(emoji,450,175+Math.sin(t*2)*5);
+
+   ctx.font="23px Arial";
+   ctx.fillText(occasion,450,225);
+  }
+
+  // Stage 2: title reveal
+  if(t>1.2){
+   ctx.globalAlpha=Math.min(1,(t-1.2)*1.5);
+   ctx.font="bold 54px Georgia";
+   ctx.fillText(title.slice(0,32),450,315);
+   ctx.globalAlpha=1;
+  }
+
+  // Stage 3: recipient name
+  if(t>2.3){
+   ctx.globalAlpha=Math.min(1,(t-2.3)*1.5);
+   ctx.font="32px Arial";
+   ctx.fillText(name.slice(0,30),450,390);
+   ctx.globalAlpha=1;
+  }
+
+  // Stage 4: message appears line by line
+  if(t>3.2){
+   ctx.font="24px Arial";
+   const messageRows=wrapText(message,690);
+   const visible=Math.min(
+    messageRows.length,
+    Math.floor((t-3.2)/.65)+1
+   );
+
+   messageRows.slice(0,visible).forEach((line,i)=>{
+    ctx.globalAlpha=Math.min(1,((t-3.2)-i*.65)*3);
+    ctx.fillText(line,450,480+i*42);
+   });
+
+   ctx.globalAlpha=1;
+  }
+
+  // Stage 5: photo appears after the message.
+  const photoStart=3.2+Math.max(1,lines.length)*.65+1.1;
+
+  if(photoData&&photoReady&&t>photoStart){
+   const progress=Math.min(1,(t-photoStart)*1.3);
+   const size=125*progress;
+
+   ctx.save();
+   ctx.globalAlpha=progress;
+   ctx.beginPath();
+   ctx.arc(450,850,size,0,Math.PI*2);
+   ctx.clip();
+
+   ctx.drawImage(
+    photo,
+    450-size,
+    850-size,
+    size*2,
+    size*2
+   );
+
+   ctx.restore();
+  }
+
+  // Stage 6: sender
+  if(t>photoStart+1.4){
+   ctx.globalAlpha=Math.min(1,(t-photoStart-1.4)*2);
+   ctx.font="27px Arial";
+   ctx.fillText("WITH LOVE",450,1010);
+
+   ctx.font="25px Arial";
+   ctx.fillText(sender.slice(0,35),450,1050);
+   ctx.globalAlpha=1;
+  }
+
+  if(t<duration){
+   requestAnimationFrame(draw);
+  }else{
+   recorder.stop();
+  }
+ }
+
+ try{
+  recorder.start();
+  toast("Creating your animated video...");
+  requestAnimationFrame(draw);
+ }catch(e){
+  stream.getTracks().forEach(t=>t.stop());
+  toast("Unable to start video.");
+ }
+};
+
+update();
+generate();
+replayAnimation();
+
+</script>
+</body>
+</html>
